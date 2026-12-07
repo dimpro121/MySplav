@@ -19,6 +19,8 @@ public partial class Route
 
     public string? Region { get; set; }
 
+    public string? PreviewImg { get; set; }
+
     public virtual User User { get; set; } = null!;
 
     public virtual ICollection<Waters> Water { get; set; } = new List<Waters>();

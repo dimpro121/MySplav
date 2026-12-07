@@ -1,5 +1,6 @@
 ﻿
 using Domain.PGModels;
+using ImgDomain.Helpers;
 
 namespace ImgDomain
 {
@@ -7,7 +8,7 @@ namespace ImgDomain
     {
         public static async Task<string> GetImgByIdRoute(int id, MySplavContext dc)
         {
-            return await GetImgHelper.GetImg(id, dc);
+            return await GetImgHelper.GetImgByIdRoute(id, dc);
         }
     }
 }

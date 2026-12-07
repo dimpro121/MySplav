@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/Domains/">
+    <Project Path="ImgDomain/ImgDomain.csproj" Id="06fc77b3-fe08-4df2-9810-4b87b0e71eae" />
     <Project Path="LoginDomain/LoginDomain.csproj" Id="8fbc6982-3f93-4200-8ed4-50c228ae7990" />
     <Project Path="RoutesDomain/RoutesDomain.csproj" Id="5458e2b4-da87-411a-a610-e7bd110d6483" />
   </Folder>

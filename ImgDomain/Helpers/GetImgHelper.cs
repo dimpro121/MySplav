@@ -12,7 +12,7 @@ namespace ImgDomain.Helpers
         internal static async Task<string> GetImgByIdRoute(int id, MySplavContext dc)
         {
             var result = await dc.Routes.Where(i => i.Id == id).FirstOrDefaultAsync();
-            return "result";
+            return result.PreviewImg ?? "";
         }
     }
 }
