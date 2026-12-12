@@ -30,6 +30,7 @@ public partial class MySplavContext : DbContext
             entity.Property(e => e.Id).UseIdentityAlwaysColumn();
             entity.Property(e => e.Country).HasDefaultValueSql("'Россия'::text");
             entity.Property(e => e.IsDeleted).HasDefaultValue(false);
+            entity.Property(e => e.IsPublic).HasDefaultValue(false);
 
             entity.HasOne(d => d.User).WithMany(p => p.Routes)
                 .HasForeignKey(d => d.UserId)

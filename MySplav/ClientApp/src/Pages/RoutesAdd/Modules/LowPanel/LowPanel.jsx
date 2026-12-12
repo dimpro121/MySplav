@@ -1,7 +1,7 @@
 import React, { useEffect, useState, Fragment } from 'react';
 import "./LowPanel.css";
 
-export default function LowPanel({ handleCancel, handleSubmit, blockButtonSubmit, isLoading }) {
+export default function LowPanel({ handleCancel, handleSave, handlePublish, blockButtonSubmit, isLoading }) {
     return (
         <Fragment>
             <div className="d-flex justify-content-between mt-4 pt-3 border-top">
@@ -16,10 +16,19 @@ export default function LowPanel({ handleCancel, handleSubmit, blockButtonSubmit
 
                 <div className="btn-group">
                     <button
-                        type="submit"
+                        type="button"
+                        className="btn btn-outline-primary"
+                        disabled={blockButtonSubmit || isLoading}
+                        onClick={handleSave}
+                    >
+                        <i className="bi bi-save me-2"></i>
+                        Сохранить
+                    </button>
+                    <button
+                        type="button"
                         className="btn btn-primary"
                         disabled={blockButtonSubmit || isLoading}
-                        onClick={handleSubmit}
+                        onClick={handlePublish}
                     >
                         {isLoading ? (
                             <>

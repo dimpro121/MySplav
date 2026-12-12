@@ -40,6 +40,7 @@ function RoutesAdd() {
         id: 0,
         name: "",
         description: "",
+        isPublic: false,
         waters: []
     });
 
@@ -84,9 +85,7 @@ function RoutesAdd() {
         }
     }, [id]);
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-
+    const handleSubmit = async (publish) => {
         if (blockButtonSubmit) return;
 
         setBlockButtonSubmit(true);
@@ -106,7 +105,7 @@ function RoutesAdd() {
                 headers: {
                     'Content-Type': 'application/json; charset=UTF-8',
                 },
-                body: JSON.stringify(data)
+                body: JSON.stringify({ ...data, isPublic: publish || data.isPublic })
             });
 
             if (!response.ok) {
@@ -196,7 +195,8 @@ function RoutesAdd() {
 
                     <LowPanel
                         handleCancel={handleCancel}
-                        handleSubmit={handleSubmit}
+                        handleSave={() => handleSubmit(false)}
+                        handlePublish={() => handleSubmit(true)}
                         blockButtonSubmit={blockButtonSubmit}
                         isLoading={isLoading}
                     />

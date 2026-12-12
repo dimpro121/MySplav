@@ -13,7 +13,12 @@ export default function ItemInList({ item, onDelete }) {
                         <span className="fw-bold">{item.id}</span>
                     </div>
                     <div>
-                        <h6 className="mb-0 fw-bold">{item.name || "Без названия"}</h6>
+                        <h6 className="mb-0 fw-bold">
+                            {item.name || "Без названия"}
+                            <small className="text-muted fw-normal ms-2">
+                                {item.isPublic ? "Опубликован" : "Не опубликован"}
+                            </small>
+                        </h6>
                         <p className="mb-0 text-muted small">
                             {item.description || "Описание отсутствует"}
                         </p>

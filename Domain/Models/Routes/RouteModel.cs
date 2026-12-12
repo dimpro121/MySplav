@@ -20,6 +20,8 @@ namespace Domain.Models.Routes
 
         public string Region { get; set; }
 
+        public bool IsPublic { get; set; }
+
         public List<WaterModel> Waters { get; set; }
 
         public RouteModel() { }
@@ -32,6 +34,7 @@ namespace Domain.Models.Routes
             UserId = route.UserId;
             Country = route.Country;
             Region = route.Region;
+            IsPublic = route.IsPublic;
 
             Waters = route.Water.Select(i => new WaterModel(i)).ToList();
         }

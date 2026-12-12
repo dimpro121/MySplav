@@ -15,6 +15,8 @@ public partial class Route
 
     public bool? IsDeleted { get; set; }
 
+    public bool IsPublic { get; set; }
+
     public string? Country { get; set; }
 
     public string? Region { get; set; }

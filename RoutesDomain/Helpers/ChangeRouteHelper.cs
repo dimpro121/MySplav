@@ -18,7 +18,8 @@ namespace RoutesDomain.Helpers
                 UserId = model.UserId,
                 Description = model.Description,
                 Country = model.Country,
-                Region = model.Region
+                Region = model.Region,
+                IsPublic = model.IsPublic
             };
 
             dc.Routes.Add(route);
@@ -45,6 +46,7 @@ namespace RoutesDomain.Helpers
             route.Description = model.Description;
             route.Country = model.Country;
             route.Region = model.Region;
+            route.IsPublic = model.IsPublic;
             ChangeWaterHelper.ChangeWater(route, model.Waters, dc);
 
             await dc.SaveChangesAsync();
