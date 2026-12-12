@@ -1,0 +1,11 @@
+.btn-save {
+    color: #000;
+    background-color: transparent;
+    border: 1px solid var(--main-color);
+}
+
+.btn-save:hover {
+    color: #fff;
+    background-color: var(--main-color);
+    border-color: var(--main-color);
+}

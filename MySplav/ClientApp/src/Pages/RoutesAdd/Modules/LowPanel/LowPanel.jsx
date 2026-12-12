@@ -17,7 +17,7 @@ export default function LowPanel({ handleCancel, handleSave, handlePublish, bloc
                 <div className="btn-group">
                     <button
                         type="button"
-                        className="btn btn-outline-primary"
+                        className="btn btn-save"
                         disabled={blockButtonSubmit || isLoading}
                         onClick={handleSave}
                     >
