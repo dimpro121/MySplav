@@ -14,10 +14,12 @@ namespace MySplav.Controllers
     {
 
         private readonly MySplavContext _dc;
+        private readonly IWebHostEnvironment _environment;
 
-        public RoutesController(MySplavContext context)
+        public RoutesController(MySplavContext context, IWebHostEnvironment environment)
         {
             _dc = context;
+            _environment = environment;
         }
 
         public IActionResult List()
@@ -33,6 +35,32 @@ namespace MySplav.Controllers
         public IActionResult Change()
         {
             return View("List");
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UploadPreview(IFormFile file)
+        {
+            if (!User.HasClaim("Permission", "AddRoutes"))
+            {
+                return Unauthorized();
+            }
+
+            if (file == null || file.Length == 0)
+            {
+                return BadRequest("Файл не выбран");
+            }
+
+            try
+            {
+                await using var stream = file.OpenReadStream();
+                var directory = Path.Combine(_environment.WebRootPath, "imgs", "routes");
+                var fileName = await ImgDomain.API.SaveImgAsync(stream, file.FileName, directory);
+                return Ok(new { fileName });
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
 
         [HttpPost]

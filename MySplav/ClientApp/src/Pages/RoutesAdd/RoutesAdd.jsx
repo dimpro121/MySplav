@@ -7,6 +7,7 @@ import Loading from './Modules/Loading/Loading';
 import Error from './Modules/Error/Error';
 import RouteId from './Modules/RouteId/RouteId';
 import RouteName from './Modules/RouteName/RouteName';
+import RoutePreview from './Modules/RoutePreview/RoutePreview';
 import RouteDescription from './Modules/RouteDescription/RouteDescription';
 import RouteWaters from './Modules/RouteWaters/RouteWaters';
 import ValidationError from './Modules/ValidationError/ValidationError';
@@ -41,6 +42,7 @@ function RoutesAdd() {
         name: "",
         description: "",
         isPublic: false,
+        previewImg: "",
         waters: []
     });
 
@@ -131,6 +133,35 @@ function RoutesAdd() {
         }
     };
 
+    const handlePreviewChange = async (file) => {
+        if (!file) return;
+
+        setError(null);
+        setIsLoading(true);
+
+        try {
+            const formData = new FormData();
+            formData.append('file', file);
+
+            const response = await fetch('/Routes/UploadPreview', {
+                method: 'POST',
+                body: formData
+            });
+
+            if (!response.ok) {
+                throw new Error('Ошибка загрузки изображения');
+            }
+
+            const result = await response.json();
+            setData(prevState => ({ ...prevState, previewImg: result.fileName }));
+        } catch (error) {
+            console.error('Error uploading preview:', error);
+            setError('Не удалось загрузить изображение');
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
     const handleCancel = () => {
         navigate('/Routes/List');
     };
@@ -174,6 +205,7 @@ function RoutesAdd() {
                     <Error error={error} />
 
                     <RouteId handleChange={handleChange} id={data.id} />
+                    <RoutePreview handlePreviewChange={handlePreviewChange} isLoading={isLoading} previewImg={data.previewImg} />
                     <RouteName isLoading={isLoading} handleChange={handleChange} name={data.name} />
                     <RouteDescription isLoading={isLoading} handleChange={handleChange} description={data.description} />
 

@@ -28,6 +28,7 @@
 
   <ItemGroup>
     <Folder Include="wwwroot\imgs\icons\" />
+    <Folder Include="wwwroot\imgs\img\" />
   </ItemGroup>
   
   <Target Name="BuildClientApp" BeforeTargets="Build">
