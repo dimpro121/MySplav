@@ -1,0 +1,21 @@
+.ItemInList-info {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.ItemInList-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ItemInList-preview {
+    cursor: pointer;
+}
+
+.ItemInList-actions {
+    flex-shrink: 0;
+}
+
+.text-muted {
+    padding: 0 5px 0 0;
+}

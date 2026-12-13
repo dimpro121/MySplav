@@ -7,12 +7,16 @@ export default function ItemInList({ item, onDelete }) {
     return (
         <div className="list-group-item list-group-item-action" >
             <div className="d-flex w-100 justify-content-between align-items-center">
-                <div className="d-flex align-items-center">
-                    <div className="bg-main text-white rounded-circle d-flex align-items-center justify-content-center me-3"
-                        style={{ width: '40px', height: '40px' }}>
-                        <span className="fw-bold">{item.id}</span>
-                    </div>
-                    <div>
+                <div className="ItemInList-info d-flex align-items-center">
+                    {item.previewImg && (
+                        <img src={`/imgs/routes/${item.previewImg}`}
+                            alt="Превью маршрута"
+                            className="me-3 ItemInList-preview"
+                            onClick={() => { navigate(`/Routes/Change/${item.id}`) }}
+                            style={{ maxWidth: '100px', maxHeight: '100px' }}
+                        />
+                    )}
+                    <div className="ItemInList-text">
                         <h6 className="mb-0 fw-bold">
                             {item.name || "Без названия"}
                             <small className="text-muted fw-normal ms-2">
@@ -25,7 +29,7 @@ export default function ItemInList({ item, onDelete }) {
                     </div>
                 </div>
 
-                <div className="btn-group btn-group-sm">
+                <div className="ItemInList-actions btn-group btn-group-sm">
                     <img src="/imgs/icons/pencil.svg"
                         className="btn MySplav-btn MySplav-btn-outline"
                         onClick={() => { navigate(`/Routes/Change/${item.id}`) }}
