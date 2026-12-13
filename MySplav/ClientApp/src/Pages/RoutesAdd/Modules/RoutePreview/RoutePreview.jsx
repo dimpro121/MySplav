@@ -19,7 +19,7 @@ export default function RoutePreview({ handlePreviewChange, isLoading, previewIm
                     type="file"
                     className="form-control"
                     id="preview"
-                    accept=".jpg,.jpeg,.png,.webp,.gif"
+                    accept=".jpg,.jpeg,.png"
                     onChange={(e) => handlePreviewChange(e.target.files[0])}
                     disabled={isLoading}
                 />
